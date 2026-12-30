@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg-page: #ffffff;
+  --bg-soft: #f5f9f8;
+  --bg-card: #ffffff;
+  --ink-primary: #0f2930;
+  --ink-secondary: #47626b;
+  --brand-teal: #1f6f78;
+  --brand-mint: #4db393;
+  --brand-gradient: linear-gradient(135deg, #1f6f78 0%, #4db393 100%);
+  --border-subtle: rgba(31, 111, 120, 0.14);
+  --border-strong: rgba(31, 111, 120, 0.34);
+  --shadow-sm: 0 6px 20px rgba(15, 41, 48, 0.05);
+  --shadow-hover: 0 18px 36px rgba(31, 111, 120, 0.14);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
