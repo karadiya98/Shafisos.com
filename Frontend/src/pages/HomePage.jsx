@@ -5,11 +5,49 @@ import { WHATSAPP_URL } from '../data/navigation';
 import { teamMembers } from '../data/team';
 import TeamCard from '../components/TeamCard';
 
+const SLIDE_DURATION_MS = 4500;
+
 const networkStats = [
-  { key: 'hospitals', label: 'Partner Hospitals', value: 48, suffix: '+', note: 'Multi-bed & emergency units' },
-  { key: 'medical', label: 'Medical Users', value: 620, suffix: '+', note: 'MOs, nurses & caretakers' },
-  { key: 'security', label: 'Security Staff', value: 145, suffix: '+', note: 'Trained ward & gate guards' },
-  { key: 'total', label: 'Total Network', value: 813, suffix: '+', note: 'Verified active workforce' }
+  { key: 'hospitals', label: 'Total Hospitals', value: 10, suffix: '+', note: 'Multi-bed & emergency units' },
+  { key: 'medical', label: 'Medical Officers', value: 122, suffix: '+', note: 'MOs, nurses & caretakers' },
+  { key: 'security', label: 'Total Doctors', value: 19, suffix: '+', note: 'Trained doctors & staff' },
+  { key: 'total', label: 'Total Network', value: 151, suffix: '+', note: 'Verified active workforce' }
+];
+
+const heroSlides = [
+  {
+    id: 'mo-dispatch',
+    badge: '01 / 03 · Emergency Triage',
+    title: 'On-Demand MOs, Nurses, Caretakers & Security',
+    subtitle:
+      'Direct edge-to-edge dispatch connecting hospitals with verified Medical Officers, ICU/ward nurses, attendants, and trained guards.',
+    image: '/images/hero-sos-1.jpg',
+    fallbackImage: '/logo/shafilogo.png',
+    tag: '24/7 Duty Coverage',
+    metric: 'ER & Night Ward Ready'
+  },
+  {
+    id: 'icu-nursing',
+    badge: '02 / 03 · Critical Care Grid',
+    title: 'Zero-Gap ICU, Ward & Bedside Continuity',
+    subtitle:
+      'Structured shift handovers and vetted clinical attendants for night surges, post-op recovery, and long-stay care.',
+    image: '/images/hero-sos-2.jpg',
+    fallbackImage: '/logo/shafilogo.png',
+    tag: 'Verified Clinicians',
+    metric: 'ICU & Post-Op Handover'
+  },
+  {
+    id: 'perimeter-security',
+    badge: '03 / 03 · Safe Zones',
+    title: 'Disciplined ER Gate & Perimeter Security',
+    subtitle:
+      'Rapid-response hospital guards for crowd control, visitor screening, and safe emergency bays around the clock.',
+    image: '/images/hero-sos-3.jpg',
+    fallbackImage: '/logo/shafilogo.png',
+    tag: 'Rapid Deployment',
+    metric: 'Perimeter & Bay Guard'
+  }
 ];
 
 const staffingRoles = [
@@ -19,7 +57,7 @@ const staffingRoles = [
     title: 'Verified Medical Officers (MOs)',
     desc: 'Immediate duty coverage for casualty, night wards, triage, and emergency stabilization.',
     points: [
-      'MBBS / duty-ready clinical profiles with verification',
+      'Duty-ready clinical profiles with verification',
       'Fast shift acceptance for night & weekend gaps',
       'Clear handover notes with hospital supervisors'
     ]
@@ -87,114 +125,250 @@ const homeStyles = `
   .sos-home {
     --teal: #1f6f78;
     --mint: #4db393;
+    --dark: #091d23;
     --ink: #0f2930;
     --muted: #47626b;
-    --soft: #f4f9f8;
-    --line: rgba(31, 111, 120, 0.14);
+    --tint: #eaf3f1;
+    --line: rgba(31, 111, 120, 0.18);
     --grad: linear-gradient(135deg, #1f6f78 0%, #4db393 100%);
-    background: #ffffff;
+    --slide-ms: ${SLIDE_DURATION_MS}ms;
+    background: #eef5f4;
     color: var(--ink);
+    overflow-x: clip;
   }
 
   .sos-home .wrap {
-    width: min(1240px, 94%);
+    width: 100%;
+    max-width: min(1380px, 100%);
     margin: 0 auto;
+    padding-inline: clamp(14px, 2.5vw, 36px);
   }
 
-  .sos-hero {
+  /* Full-bleed edge-to-edge hero directly below Navbar */
+  .sos-hero-full {
     position: relative;
-    padding: 74px 0 64px;
+    width: 100%;
+    height: clamp(470px, 69vh, 670px);
     overflow: hidden;
-    background:
-      radial-gradient(circle at 86% 16%, rgba(77, 179, 147, 0.18), transparent 45%),
-      radial-gradient(circle at 12% 14%, rgba(31, 111, 120, 0.12), transparent 44%),
-      linear-gradient(180deg, #f8fcfb 0%, #ffffff 72%);
+    background: var(--dark);
   }
 
-  .sos-hero::before {
-    content: '';
+  .sos-hero-full__track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .sos-hero-full__slide {
+    position: relative;
+    min-width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .sos-hero-full__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1);
+    transition: transform 5.2s ease-out;
+    filter: saturate(1.08) contrast(1.05);
+  }
+
+  .sos-hero-full__slide--active img {
+    transform: scale(1.055);
+  }
+
+  .sos-hero-full__scrim {
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(31, 111, 120, 0.12) 1px, transparent 1px);
-    background-size: 24px 24px;
-    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 85%);
-    pointer-events: none;
-  }
-
-  .sos-hero__grid {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1.22fr 0.88fr;
-    gap: 34px;
+    background:
+      linear-gradient(90deg, rgba(5, 17, 21, 0.92) 0%, rgba(5, 17, 21, 0.66) 54%, rgba(5, 17, 21, 0.24) 100%),
+      linear-gradient(180deg, rgba(5, 17, 21, 0.18) 0%, rgba(5, 17, 21, 0.78) 100%);
+    display: flex;
     align-items: center;
   }
 
-  .sos-pill {
+  .sos-hero-full__inner {
+    width: 100%;
+    max-width: min(1380px, 100%);
+    margin: 0 auto;
+    padding-inline: clamp(18px, 3.5vw, 56px);
+    color: #ffffff;
+  }
+
+  .sos-hero-full__box {
+    max-width: 690px;
+  }
+
+  .sos-hero-full__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .sos-hero-full__badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 6px 14px;
     border-radius: 999px;
-    background: #ffffff;
-    border: 1px solid var(--line);
-    color: var(--teal);
-    font-size: 0.82rem;
+    background: rgba(16, 42, 51, 0.88);
+    border: 1px solid rgba(86, 201, 165, 0.45);
+    color: #b7f5e1;
+    font-size: 0.8rem;
     font-weight: 700;
-    margin-bottom: 18px;
-    box-shadow: 0 6px 18px rgba(31, 111, 120, 0.08);
+    backdrop-filter: blur(8px);
   }
 
-  .sos-pill__dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--mint);
-    box-shadow: 0 0 0 4px rgba(77, 179, 147, 0.22);
-  }
-
-  .sos-hero h1 {
-    font-size: clamp(2.1rem, 4.4vw, 3.3rem);
-    line-height: 1.1;
-    letter-spacing: -0.035em;
-    margin-bottom: 18px;
-  }
-
-  .sos-hero h1 span {
+  .sos-hero-full__tag {
+    padding: 6px 12px;
+    border-radius: 999px;
     background: var(--grad);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .sos-hero-full__metric {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #e9fbf7;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+
+  .sos-hero-full h1 {
+    font-size: clamp(2.1rem, 4.6vw, 3.55rem);
+    line-height: 1.07;
+    letter-spacing: -0.035em;
+    margin-bottom: 14px;
+    color: #ffffff;
+  }
+
+  .sos-hero-full h1 span {
+    background: linear-gradient(135deg, #6ee2be 0%, #99f3dc 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
-  .sos-hero__lead {
-    font-size: 1.04rem;
-    color: var(--muted);
-    max-width: 620px;
-    margin-bottom: 24px;
+  .sos-hero-full p {
+    font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+    color: rgba(235, 248, 246, 0.92);
+    margin-bottom: 20px;
+    max-width: 58ch;
   }
 
-  .sos-role-chips {
+  .sos-hero-full__chips {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 26px;
+    margin-bottom: 24px;
   }
 
-  .sos-chip {
+  .sos-hero-full__chip {
     padding: 6px 12px;
-    border-radius: 10px;
-    font-size: 0.8rem;
+    border-radius: 9px;
+    font-size: 0.78rem;
     font-weight: 700;
-    color: var(--teal);
-    background: rgba(31, 111, 120, 0.07);
-    border: 1px solid rgba(31, 111, 120, 0.16);
+    color: #e6fbf6;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(6px);
   }
 
-  .sos-hero__actions {
+  .sos-hero-full__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
   }
+
+  .sos-hero-full__controls {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(7, 19, 23, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+  }
+
+  .sos-hero-full__tab {
+    position: relative;
+    overflow: hidden;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: rgba(238, 248, 246, 0.74);
+    background: rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+
+  .sos-hero-full__tab--active {
+    color: #ffffff;
+    background: rgba(31, 111, 120, 0.78);
+  }
+
+  .sos-hero-full__tab-fill {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 100%;
+    background: #56c9a5;
+    transform-origin: left center;
+    animation: sosSlideFill var(--slide-ms) linear forwards;
+  }
+
+  .sos-hero-full--paused .sos-hero-full__tab-fill {
+    animation-play-state: paused;
+  }
+
+  @keyframes sosSlideFill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  .sos-hero-full__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    background: rgba(7, 19, 23, 0.58);
+    color: #ffffff;
+    font-size: 1.35rem;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: background 0.2s ease;
+  }
+
+  .sos-hero-full__arrow:hover {
+    background: var(--teal);
+  }
+
+  .sos-hero-full__arrow--prev { left: 18px; }
+  .sos-hero-full__arrow--next { right: 18px; }
 
   .sos-btn {
     display: inline-flex;
@@ -213,12 +387,12 @@ const homeStyles = `
   .sos-btn--primary {
     background: var(--grad);
     color: #ffffff;
-    box-shadow: 0 10px 24px rgba(31, 111, 120, 0.22);
+    box-shadow: 0 10px 24px rgba(31, 111, 120, 0.28);
   }
 
   .sos-btn--primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 14px 30px rgba(31, 111, 120, 0.3);
+    box-shadow: 0 14px 30px rgba(77, 179, 147, 0.34);
   }
 
   .sos-btn--ghost {
@@ -230,71 +404,47 @@ const homeStyles = `
   .sos-btn--ghost:hover {
     border-color: var(--teal);
     color: var(--teal);
-    background: var(--soft);
+    background: #f4faf8;
     transform: translateY(-2px);
   }
 
-  .sos-panel {
-    background: rgba(255, 255, 255, 0.92);
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    padding: 26px;
-    box-shadow: 0 18px 42px rgba(15, 41, 48, 0.08);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  .sos-btn--glass {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.32);
+    backdrop-filter: blur(8px);
   }
 
-  .sos-panel:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 24px 50px rgba(31, 111, 120, 0.14);
+  .sos-btn--glass:hover {
+    background: rgba(255, 255, 255, 0.24);
+    transform: translateY(-2px);
   }
 
-  .sos-panel__top {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 14px;
+  .sos-band--tint {
+    background: #eaf3f1;
+    border-bottom: 1px solid var(--line);
   }
 
-  .sos-panel__top img {
-    width: 56px;
-    height: 56px;
-    object-fit: contain;
+  .sos-band--white {
+    background: #ffffff;
+    border-bottom: 1px solid rgba(15, 41, 48, 0.08);
   }
 
-  .sos-roster-preview {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin-top: 16px;
-  }
-
-  .sos-roster-tile {
-    background: var(--soft);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 12px 14px;
-  }
-
-  .sos-roster-tile strong {
-    display: block;
-    font-size: 0.92rem;
-    color: var(--ink);
-  }
-
-  .sos-roster-tile span {
-    font-size: 0.78rem;
-    color: var(--muted);
+  .sos-band--dark {
+    background:
+      radial-gradient(circle at 15% 15%, rgba(77, 179, 147, 0.16), transparent 42%),
+      radial-gradient(circle at 88% 80%, rgba(31, 111, 120, 0.26), transparent 46%),
+      linear-gradient(180deg, #0b2229 0%, #07161b 100%);
+    color: #eef8f6;
   }
 
   .sos-counts {
-    position: relative;
-    margin-top: -12px;
-    padding: 0 0 28px;
+    padding: 34px 0;
   }
 
   .sos-counts__grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
   }
 
@@ -302,37 +452,50 @@ const homeStyles = `
     position: relative;
     background: #ffffff;
     border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 22px;
-    box-shadow: 0 12px 30px rgba(15, 41, 48, 0.06);
-    transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    border-top: 3px solid var(--teal);
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: 0 12px 28px rgba(15, 41, 48, 0.07);
+    transition: transform 0.24s ease, box-shadow 0.24s ease;
   }
 
   .sos-count-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(31, 111, 120, 0.36);
-    box-shadow: 0 20px 38px rgba(31, 111, 120, 0.12);
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgba(31, 111, 120, 0.15);
   }
 
   .sos-count-card--total {
-    background: linear-gradient(155deg, #ffffff 0%, #eaf7f3 100%);
-    border-color: rgba(31, 111, 120, 0.34);
+    background: linear-gradient(155deg, #0d2b34 0%, #154550 100%);
+    border-color: rgba(86, 201, 165, 0.45);
+    border-top-color: #56c9a5;
+    color: #ffffff;
   }
 
   .sos-count-card__label {
-    font-size: 0.82rem;
-    font-weight: 700;
+    font-size: 0.78rem;
+    font-weight: 800;
     color: var(--teal);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
+  }
+
+  .sos-count-card--total .sos-count-card__label {
+    color: #7ee8c6;
   }
 
   .sos-count-card__num {
-    margin: 8px 0 4px;
-    font-size: clamp(1.8rem, 3vw, 2.35rem);
+    margin: 6px 0 4px;
+    font-size: clamp(1.8rem, 2.8vw, 2.35rem);
     font-weight: 800;
     letter-spacing: -0.03em;
     background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .sos-count-card--total .sos-count-card__num {
+    background: linear-gradient(135deg, #ffffff 0%, #8ef0d1 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -343,12 +506,12 @@ const homeStyles = `
     color: var(--muted);
   }
 
-  .sos-sec {
-    padding: 74px 0;
+  .sos-count-card--total .sos-count-card__note {
+    color: #b7d8de;
   }
 
-  .sos-sec--soft {
-    background: var(--soft);
+  .sos-sec {
+    padding: clamp(50px, 6vw, 76px) 0;
   }
 
   .sos-sec__head {
@@ -357,25 +520,29 @@ const homeStyles = `
     justify-content: space-between;
     align-items: flex-end;
     gap: 16px;
-    margin-bottom: 34px;
+    margin-bottom: 28px;
   }
 
   .sos-sec__head h2 {
-    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    font-size: clamp(1.55rem, 3vw, 2.25rem);
     letter-spacing: -0.025em;
     margin-bottom: 6px;
   }
 
   .sos-sec__head p {
     color: var(--muted);
-    max-width: 600px;
+    max-width: 60ch;
+  }
+
+  .sos-band--dark .sos-sec__head p {
+    color: #9fc0c7;
   }
 
   .sos-tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
 
   .sos-tab {
@@ -399,64 +566,80 @@ const homeStyles = `
     background: var(--grad);
     color: #ffffff;
     border-color: transparent;
-    box-shadow: 0 8px 20px rgba(31, 111, 120, 0.22);
+    box-shadow: 0 8px 20px rgba(31, 111, 120, 0.24);
   }
 
   .sos-role-showcase {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: 24px;
     background: #ffffff;
     border: 1px solid var(--line);
-    border-radius: 24px;
-    padding: 30px;
-    box-shadow: 0 12px 30px rgba(15, 41, 48, 0.05);
+    border-left: 4px solid var(--teal);
+    border-radius: 22px;
+    padding: clamp(22px, 3vw, 32px);
+    box-shadow: 0 14px 32px rgba(15, 41, 48, 0.06);
+  }
+
+  .sos-role-box {
+    background: #eef6f4;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid var(--line);
+  }
+
+  .sos-chip {
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--teal);
+    background: #e2f1ee;
+    border: 1px solid rgba(31, 111, 120, 0.2);
   }
 
   .sos-grid-3 {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
   }
 
   .sos-grid-4 {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
   }
 
   .sos-card {
     background: #ffffff;
     border: 1px solid var(--line);
     border-radius: 18px;
-    padding: 26px;
-    box-shadow: 0 8px 24px rgba(15, 41, 48, 0.04);
+    padding: 24px;
+    box-shadow: 0 10px 24px rgba(15, 41, 48, 0.05);
     transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
   }
 
+  .sos-band--white .sos-card {
+    background: #f4f9f8;
+  }
+
   .sos-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(31, 111, 120, 0.36);
-    box-shadow: 0 18px 36px rgba(31, 111, 120, 0.12);
+    transform: translateY(-5px);
+    border-color: rgba(31, 111, 120, 0.42);
+    box-shadow: 0 18px 36px rgba(31, 111, 120, 0.14);
   }
 
   .sos-step {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     border-radius: 12px;
     display: grid;
     place-items: center;
     font-weight: 800;
-    color: var(--teal);
-    background: var(--soft);
-    border: 1px solid var(--line);
-    margin-bottom: 14px;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-
-  .sos-card:hover .sos-step {
-    background: var(--grad);
     color: #ffffff;
+    background: var(--grad);
+    margin-bottom: 14px;
+    box-shadow: 0 6px 16px rgba(31, 111, 120, 0.22);
   }
 
   .sos-card h3 {
@@ -471,10 +654,11 @@ const homeStyles = `
 
   .sos-list {
     list-style: none;
+    padding: 0;
     display: grid;
-    gap: 12px;
-    margin-top: 14px;
-    color: var(--muted);
+    gap: 11px;
+    margin-top: 12px;
+    color: var(--ink);
     font-size: 0.94rem;
   }
 
@@ -493,8 +677,10 @@ const homeStyles = `
   .sos-faq__item {
     background: #ffffff;
     border: 1px solid var(--line);
+    border-left: 4px solid var(--mint);
     border-radius: 16px;
     overflow: hidden;
+    box-shadow: 0 6px 18px rgba(15, 41, 48, 0.04);
   }
 
   .sos-faq__btn {
@@ -509,6 +695,7 @@ const homeStyles = `
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 14px;
     cursor: pointer;
   }
 
@@ -519,55 +706,66 @@ const homeStyles = `
   }
 
   .sos-cta {
-    background: linear-gradient(135deg, rgba(31, 111, 120, 0.08), rgba(77, 179, 147, 0.16));
-    border: 1px solid var(--line);
-    border-radius: 26px;
-    padding: 46px 32px;
+    background: linear-gradient(135deg, rgba(22, 62, 73, 0.95), rgba(12, 34, 42, 0.98));
+    border: 1px solid rgba(86, 201, 165, 0.34);
+    border-radius: 24px;
+    padding: clamp(28px, 4vw, 44px) clamp(22px, 3.5vw, 38px);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
+    color: #ffffff;
+    box-shadow: 0 20px 44px rgba(7, 22, 27, 0.28);
   }
 
   .sos-cta h2 {
-    font-size: clamp(1.55rem, 3vw, 2.2rem);
+    font-size: clamp(1.5rem, 3vw, 2.15rem);
     margin-bottom: 8px;
+    color: #ffffff;
   }
 
   .sos-cta p {
-    color: var(--muted);
-    max-width: 560px;
+    color: #b7d8de;
+    max-width: 56ch;
   }
 
   @media (max-width: 1080px) {
-    .sos-hero__grid,
-    .sos-counts__grid,
-    .sos-grid-4,
     .sos-role-showcase {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr;
+    }
+    .sos-counts__grid,
+    .sos-grid-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .sos-grid-3 {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (max-width: 640px) {
-    .sos-hero__grid,
+    .sos-hero-full {
+      height: clamp(460px, 66vh, 560px);
+    }
+    .sos-hero-full__arrow,
+    .sos-hero-full__metric {
+      display: none;
+    }
     .sos-counts__grid,
-    .sos-grid-4,
-    .sos-role-showcase,
-    .sos-roster-preview {
+    .sos-grid-3,
+    .sos-grid-4 {
       grid-template-columns: 1fr;
     }
-    .sos-hero {
-      padding: 48px 0 36px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sos-hero-full__track,
+    .sos-hero-full__slide img {
+      transition: none;
+      transform: none;
     }
-    .sos-sec {
-      padding: 54px 0;
-    }
-    .sos-role-showcase {
-      padding: 20px;
+    .sos-hero-full__tab-fill {
+      animation: none;
     }
   }
 `;
@@ -575,13 +773,25 @@ const homeStyles = `
 export default function HomePage() {
   const [openFaq, setOpenFaq] = useState(0);
   const [activeRoleId, setActiveRoleId] = useState('mo');
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
   const [counts, setCounts] = useState({ hospitals: 0, medical: 0, security: 0, total: 0 });
   const countsRef = useRef(null);
   const hasAnimated = useRef(false);
 
   useEffect(() => {
+    if (paused) return;
+    const timer = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % heroSlides.length);
+    }, SLIDE_DURATION_MS);
+    return () => window.clearInterval(timer);
+  }, [paused, slideIdx]);
+
+  useEffect(() => {
     const el = countsRef.current;
     if (!el) return;
+
+    const targets = Object.fromEntries(networkStats.map((s) => [s.key, s.value]));
 
     const runAnimation = () => {
       if (hasAnimated.current) return;
@@ -595,10 +805,10 @@ export default function HomePage() {
         const eased = 1 - Math.pow(1 - t, 3);
 
         setCounts({
-          hospitals: Math.round(48 * eased),
-          medical: Math.round(620 * eased),
-          security: Math.round(145 * eased),
-          total: Math.round(813 * eased)
+          hospitals: Math.round((targets.hospitals || 0) * eased),
+          medical: Math.round((targets.medical || 0) * eased),
+          security: Math.round((targets.security || 0) * eased),
+          total: Math.round((targets.total || 0) * eased)
         });
 
         if (t < 1) requestAnimationFrame(tick);
@@ -619,84 +829,123 @@ export default function HomePage() {
   }, []);
 
   const activeRole = staffingRoles.find((r) => r.id === activeRoleId) || staffingRoles[0];
+  const prevSlide = () => setSlideIdx((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
+  const nextSlide = () => setSlideIdx((prev) => (prev + 1) % heroSlides.length);
 
   return (
     <div className="sos-home">
       <style>{homeStyles}</style>
 
-      <section className="sos-hero">
-        <div className="wrap sos-hero__grid">
-          <div>
-            <span className="sos-pill">
-              <span className="sos-pill__dot" />
-              Urgent Healthcare &amp; Security Staffing
-            </span>
-            <h1>
-              On-Demand MOs, Nurses, Caretakers &amp; <span>Security</span>
-            </h1>
-            <p className="sos-hero__lead">
-              Shafi SOS helps hospitals close sudden duty gaps with verified Medical Officers, nurses, patient caretakers, and trained security staff—all in one coordinated network.
-            </p>
-
-            <div className="sos-role-chips">
-              <span className="sos-chip">Medical Officers</span>
-              <span className="sos-chip">Nurses</span>
-              <span className="sos-chip">Caretakers</span>
-              <span className="sos-chip">Security Staff</span>
-            </div>
-
-            <div className="sos-hero__actions">
-              <Link to="/how-it-works" className="sos-btn sos-btn--primary">
-                See How It Works
-              </Link>
-              <Link to="/team" className="sos-btn sos-btn--ghost">
-                Meet the 4 Founders
-              </Link>
-            </div>
-          </div>
-
-          <div className="sos-panel">
-            <div className="sos-panel__top">
+      <section
+        className={`sos-hero-full ${paused ? 'sos-hero-full--paused' : ''}`}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Shafi SOS full-width showcase"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+      >
+        <div
+          className="sos-hero-full__track"
+          style={{ transform: `translate3d(-${slideIdx * 100}%, 0, 0)` }}
+        >
+          {heroSlides.map((slide, idx) => (
+            <div
+              className={`sos-hero-full__slide ${idx === slideIdx ? 'sos-hero-full__slide--active' : ''}`}
+              key={slide.id}
+            >
               <img
-                src="/images/logo.png"
-                alt="Shafi SOS Emblem"
+                src={slide.image}
+                alt={slide.title}
                 onError={(e) => {
-                  e.currentTarget.style.display = 'none';
+                  if (e.currentTarget.dataset.fallbackApplied) return;
+                  e.currentTarget.dataset.fallbackApplied = '1';
+                  e.currentTarget.src = slide.fallbackImage;
+                  e.currentTarget.style.objectFit = 'contain';
+                  e.currentTarget.style.padding = '72px';
                 }}
               />
-              <div>
-                <h3>Shafi SOS Dispatch</h3>
-                <p style={{ color: 'var(--muted)', fontSize: '0.88rem' }}>
-                  Clinical + bedside + perimeter readiness
-                </p>
+              <div className="sos-hero-full__scrim">
+                <div className="sos-hero-full__inner">
+                  <div className="sos-hero-full__box">
+                    <div className="sos-hero-full__meta">
+                      <span className="sos-hero-full__badge">{slide.badge}</span>
+                      <span className="sos-hero-full__tag">{slide.tag}</span>
+                      <span className="sos-hero-full__metric">{slide.metric}</span>
+                    </div>
+                    <h1>
+                      {slide.title.includes('&') ? (
+                        <>
+                          {slide.title.split('&')[0]} &amp; <span>{slide.title.split('&')[1]}</span>
+                        </>
+                      ) : (
+                        slide.title
+                      )}
+                    </h1>
+                    <p>{slide.subtitle}</p>
+                    <div className="sos-hero-full__chips">
+                      <span className="sos-hero-full__chip">Medical Officers</span>
+                      <span className="sos-hero-full__chip">ICU &amp; Ward Nurses</span>
+                      <span className="sos-hero-full__chip">Caretakers</span>
+                      <span className="sos-hero-full__chip">Security Staff</span>
+                    </div>
+                    <div className="sos-hero-full__actions">
+                      <Link to="/how-it-works" className="sos-btn sos-btn--primary">
+                        See How It Works
+                      </Link>
+                      <a
+                        href={WHATSAPP_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="sos-btn sos-btn--glass"
+                      >
+                        Partner With Us
+                      </a>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-            <p style={{ color: 'var(--muted)', fontSize: '0.92rem' }}>
-              Built for emergency rooms, night wards, and hospital admins who need verified hands without manual calling chaos.
-            </p>
-            <div className="sos-roster-preview">
-              <div className="sos-roster-tile">
-                <strong>MO &amp; Nursing</strong>
-                <span>ICU, ER &amp; ward shifts</span>
-              </div>
-              <div className="sos-roster-tile">
-                <strong>Caretakers</strong>
-                <span>Bedside &amp; recovery care</span>
-              </div>
-              <div className="sos-roster-tile">
-                <strong>Security</strong>
-                <span>Gate, ER &amp; night patrol</span>
-              </div>
-              <div className="sos-roster-tile">
-                <strong>4 Founders</strong>
-                <span>Tech, ops &amp; verification</span>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
+
+        <button
+          type="button"
+          className="sos-hero-full__arrow sos-hero-full__arrow--prev"
+          aria-label="Previous hero slide"
+          onClick={prevSlide}
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          className="sos-hero-full__arrow sos-hero-full__arrow--next"
+          aria-label="Next hero slide"
+          onClick={nextSlide}
+        >
+          ›
+        </button>
+
+        <div className="sos-hero-full__controls" aria-label="Hero slide indicators">
+          {heroSlides.map((slide, idx) => (
+            <button
+              key={slide.id}
+              type="button"
+              aria-label={`Slide ${idx + 1}: ${slide.title}`}
+              aria-pressed={idx === slideIdx}
+              className={`sos-hero-full__tab ${idx === slideIdx ? 'sos-hero-full__tab--active' : ''}`}
+              onClick={() => setSlideIdx(idx)}
+            >
+              0{idx + 1}
+              {idx === slideIdx && <span className="sos-hero-full__tab-fill" aria-hidden="true" />}
+            </button>
+          ))}
+        </div>
+
       </section>
 
-      <section className="sos-counts" ref={countsRef}>
+      <section className="sos-counts sos-band--tint" ref={countsRef}>
         <div className="wrap sos-counts__grid">
           {networkStats.map((stat) => (
             <div
@@ -714,7 +963,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="sos-sec sos-sec--soft">
+      <section className="sos-sec sos-band--white">
         <div className="wrap">
           <div className="sos-sec__head">
             <div>
@@ -744,9 +993,19 @@ export default function HomePage() {
                 {activeRole.tab}
               </span>
               <h3 style={{ fontSize: '1.45rem', marginBottom: '10px' }}>{activeRole.title}</h3>
-              <p style={{ color: 'var(--muted)', fontSize: '0.98rem' }}>{activeRole.desc}</p>
+              <p style={{ color: 'var(--muted)', fontSize: '0.98rem', marginBottom: '18px' }}>
+                {activeRole.desc}
+              </p>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sos-btn sos-btn--primary"
+              >
+                Request {activeRole.tab}
+              </a>
             </div>
-            <div style={{ background: 'var(--soft)', borderRadius: '18px', padding: '20px', border: '1px solid var(--line)' }}>
+            <div className="sos-role-box">
               <strong style={{ fontSize: '0.9rem', color: 'var(--teal)' }}>Key Highlights</strong>
               <ul className="sos-list">
                 {activeRole.points.map((pt) => (
@@ -758,7 +1017,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="sos-sec">
+      <section className="sos-sec sos-band--tint">
         <div className="wrap">
           <div className="sos-sec__head">
             <div>
@@ -780,7 +1039,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="sos-sec sos-sec--soft">
+      <section className="sos-sec sos-band--white">
         <div className="wrap">
           <div className="sos-sec__head">
             <div>
@@ -803,7 +1062,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="sos-sec">
+      <section className="sos-sec sos-band--tint">
         <div className="wrap">
           <div className="sos-sec__head">
             <div>
@@ -822,14 +1081,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="sos-sec sos-sec--soft">
+      <section className="sos-sec sos-band--dark">
         <div className="wrap">
           <div className="sos-sec__head">
             <div>
               <h2>Founding Team</h2>
               <p>The four co-founders building, scaling, and operating Shafi SOS.</p>
             </div>
-            <Link to="/team" className="sos-btn sos-btn--ghost">
+            <Link to="/team" className="sos-btn sos-btn--glass">
               View All
             </Link>
           </div>
@@ -841,7 +1100,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="sos-sec">
+      <section className="sos-sec sos-band--tint">
         <div className="wrap">
           <div className="sos-sec__head">
             <div>
@@ -871,7 +1130,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="sos-sec sos-sec--soft">
+      <section className="sos-sec sos-band--white">
         <div className="wrap">
           <div className="sos-cta">
             <div>

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { WHATSAPP_URL } from '../data/navigation';
 
@@ -66,47 +67,55 @@ const SOCIAL_LINKS = [
 
 const footerStyles = `
   .sos-footer {
-    --teal: #1f6f78;
-    --mint: #4db393;
-    --ink: #0f2930;
-    --muted: #4b6770;
-    --surface: #ffffff;
-    --line: rgba(31, 111, 120, 0.14);
+    --teal: #3496a0;
+    --mint: #56c9a5;
+    --ink: #eef7f6;
+    --muted: #9bb8be;
+    --surface: rgba(16, 40, 48, 0.78);
+    --line: rgba(112, 206, 186, 0.16);
     --grad: linear-gradient(135deg, #1f6f78 0%, #4db393 100%);
     position: relative;
-    background: linear-gradient(180deg, #f6faf9 0%, #edf5f3 100%);
+    background:
+      radial-gradient(circle at 12% 0%, rgba(77, 179, 147, 0.14), transparent 42%),
+      radial-gradient(circle at 88% 18%, rgba(31, 111, 120, 0.24), transparent 45%),
+      linear-gradient(180deg, #0b1e24 0%, #071317 100%);
     color: var(--ink);
-    padding: 56px 0 28px;
+    padding: 60px 0 30px;
     overflow: hidden;
+    border-top: 1px solid rgba(112, 206, 186, 0.14);
   }
 
   .sos-footer .wrap {
     width: min(1240px, 94%);
     margin: 0 auto;
+    position: relative;
+    z-index: 1;
   }
 
   .sos-footer__banner {
-    background: var(--surface);
+    background: linear-gradient(135deg, rgba(20, 50, 59, 0.9), rgba(12, 31, 38, 0.92));
     border: 1px solid var(--line);
     border-radius: 20px;
-    padding: 22px 26px;
+    padding: 24px 28px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    box-shadow: 0 10px 28px rgba(15, 41, 48, 0.04);
-    margin-bottom: 40px;
+    gap: 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    margin-bottom: 44px;
+    backdrop-filter: blur(12px);
   }
 
   .sos-footer__banner strong {
     display: block;
-    font-size: 1.05rem;
+    font-size: 1.08rem;
     letter-spacing: -0.02em;
+    color: #ffffff;
   }
 
   .sos-footer__banner span {
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     color: var(--muted);
   }
 
@@ -114,27 +123,28 @@ const footerStyles = `
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 18px;
-    border-radius: 11px;
+    padding: 11px 20px;
+    border-radius: 12px;
     background: var(--grad);
     color: #ffffff;
     font-weight: 700;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     text-decoration: none;
-    box-shadow: 0 8px 20px rgba(31, 111, 120, 0.22);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 10px 24px rgba(31, 111, 120, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
   }
 
   .sos-footer__cta:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 26px rgba(31, 111, 120, 0.3);
+    box-shadow: 0 14px 30px rgba(77, 179, 147, 0.32);
+    filter: brightness(1.06);
   }
 
   .sos-footer__grid {
     display: grid;
     grid-template-columns: 1.5fr 0.85fr 0.95fr 1.2fr;
-    gap: 32px;
-    padding-bottom: 38px;
+    gap: 34px;
+    padding-bottom: 40px;
   }
 
   .sos-footer__brand {
@@ -142,21 +152,31 @@ const footerStyles = `
     align-items: center;
     gap: 12px;
     text-decoration: none;
-    color: var(--ink);
+    color: #ffffff;
     font-weight: 800;
-    font-size: 1.28rem;
+    font-size: 1.3rem;
     letter-spacing: -0.025em;
   }
 
-  .sos-footer__brand img {
-    width: 46px;
-    height: 46px;
+  .sos-footer__logo-frame {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .sos-footer__logo-frame img {
+    width: 100%;
+    height: 100%;
     object-fit: contain;
-    border-radius: 13px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    padding: 5px;
-    box-shadow: 0 6px 16px rgba(15, 41, 48, 0.05);
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+  }
+
+  .sos-footer__logo-fallback {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--mint);
   }
 
   .sos-footer__brand span {
@@ -178,7 +198,7 @@ const footerStyles = `
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 18px;
+    margin-top: 20px;
   }
 
   .sos-footer__social {
@@ -187,7 +207,7 @@ const footerStyles = `
     border-radius: 11px;
     background: var(--surface);
     border: 1px solid var(--line);
-    color: var(--teal);
+    color: var(--mint);
     display: grid;
     place-items: center;
     text-decoration: none;
@@ -199,15 +219,15 @@ const footerStyles = `
     color: #ffffff;
     border-color: transparent;
     transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(31, 111, 120, 0.22);
+    box-shadow: 0 10px 22px rgba(31, 111, 120, 0.36);
   }
 
   .sos-footer h4 {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--teal);
+    letter-spacing: 0.09em;
+    color: var(--mint);
     margin-bottom: 14px;
   }
 
@@ -232,41 +252,42 @@ const footerStyles = `
   }
 
   .sos-footer__list a:hover {
-    color: var(--ink);
+    color: #ffffff;
     transform: translateX(4px);
   }
 
   .sos-footer__contact-item {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 12px;
+    gap: 11px;
+    padding: 11px 13px;
+    border-radius: 13px;
     background: var(--surface);
     border: 1px solid var(--line);
     text-decoration: none;
-    color: var(--ink);
-    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    color: #ffffff;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
   }
 
   .sos-footer__contact-item:hover {
-    border-color: var(--mint);
+    background: rgba(23, 56, 67, 0.95);
+    border-color: rgba(86, 201, 165, 0.45);
     transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(31, 111, 120, 0.08);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
   }
 
   .sos-footer__contact-icon {
-    color: var(--teal);
+    color: var(--mint);
     margin-top: 2px;
     flex-shrink: 0;
   }
 
   .sos-footer__contact-item small {
     display: block;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.07em;
     color: var(--muted);
   }
 
@@ -279,7 +300,7 @@ const footerStyles = `
 
   .sos-footer__bottom {
     border-top: 1px solid var(--line);
-    padding-top: 20px;
+    padding-top: 22px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -298,13 +319,13 @@ const footerStyles = `
 
   .sos-footer__domain {
     font-weight: 600;
-    color: var(--teal);
+    color: var(--mint);
   }
 
   .sos-footer__credit {
     text-decoration: none;
     font-weight: 700;
-    color: var(--ink);
+    color: #ffffff;
     background: var(--surface);
     border: 1px solid var(--line);
     padding: 6px 14px;
@@ -313,10 +334,10 @@ const footerStyles = `
   }
 
   .sos-footer__credit:hover {
-    color: var(--teal);
-    border-color: var(--mint);
+    color: var(--mint);
+    border-color: rgba(86, 201, 165, 0.5);
     transform: translateY(-1px);
-    box-shadow: 0 8px 18px rgba(31, 111, 120, 0.12);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
   }
 
   @media (max-width: 1024px) {
@@ -337,6 +358,8 @@ const footerStyles = `
 `;
 
 export default function Footer() {
+  const [logoError, setLogoError] = useState(false);
+
   return (
     <footer className="sos-footer">
       <style>{footerStyles}</style>
@@ -349,7 +372,7 @@ export default function Footer() {
           <a
             href={WHATSAPP_URL}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="sos-footer__cta"
           >
             Connect on WhatsApp
@@ -359,13 +382,17 @@ export default function Footer() {
         <div className="sos-footer__grid">
           <div>
             <Link to="/" className="sos-footer__brand">
-              <img
-                src="/images/logo.png"
-                alt="Shafi SOS Logo"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
-              />
+              <span className="sos-footer__logo-frame">
+                {!logoError ? (
+                  <img
+                    src="/logo/shafilogo.png"
+                    alt="Shafi SOS Logo"
+                    onError={() => setLogoError(true)}
+                  />
+                ) : (
+                  <span className="sos-footer__logo-fallback">SOS</span>
+                )}
+              </span>
               <div>
                 Shafi<span>SOS</span>
               </div>
@@ -379,7 +406,7 @@ export default function Footer() {
                   key={item.name}
                   href={item.href}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label={item.name}
                   title={item.name}
                   className="sos-footer__social"
@@ -449,7 +476,7 @@ export default function Footer() {
             <a
               href={PORTFOLIO_URL}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="sos-footer__credit"
             >
               Powered by haiderali
