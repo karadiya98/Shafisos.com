@@ -1,13 +1,21 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+<<<<<<< HEAD
 import { ADMIN_PORTAL_URL, WHATSAPP_URL } from '../data/navigation';
+=======
+import PageHero from '../components/PageHero';
+import { ADMIN_PORTAL_URL, HOSPITAL_PORTAL_URL, WHATSAPP_URL } from '../data/navigation';
+>>>>>>> b97d2eb56154d51e60bd757145e6f0231ebe5189
 
 // Apna logo path yahan set karein (e.g. '/logo.png' ya import logo from '../assets/logo.png')
 const LOGO_SRC = '/logo/shafilogo.png';
 
 const SHAFISOS_EMAIL = 'contact@shafisos.com';
 const SHAFISOS_PHONE = '+91 98765 43210';
+<<<<<<< HEAD
 const HOSPITAL_PORTAL_URL = 'https://hospital.shafisos.com';
+=======
+>>>>>>> b97d2eb56154d51e60bd757145e6f0231ebe5189
 const MOBILE_APP_URL = 'https://shafisos.com/app';
 
 const SOCIAL_LINKS = [
@@ -905,7 +913,7 @@ export default function ContactPage() {
               <a
                 href={HOSPITAL_PORTAL_URL}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener"
                 className="sos-btn sos-btn--primary"
               >
                 Open hospital.shafisos.com

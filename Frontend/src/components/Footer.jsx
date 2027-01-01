@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { WHATSAPP_URL } from '../data/navigation';
+import { HOSPITAL_PORTAL_URL, WHATSAPP_URL } from '../data/navigation';
 
 const PORTFOLIO_URL = 'https://haidarali-portfolio.onrender.com/';
 
@@ -425,6 +425,7 @@ export default function Footer() {
               <li><Link to="/how-it-works">How It Works</Link></li>
               <li><Link to="/team">Founding Team</Link></li>
               <li><Link to="/contact">Contact</Link></li>
+              <li><a href={HOSPITAL_PORTAL_URL} target="_blank" rel="noopener">Hospital Portal</a></li>
             </ul>
           </div>
 

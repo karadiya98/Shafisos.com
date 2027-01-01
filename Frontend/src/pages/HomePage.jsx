@@ -243,7 +243,8 @@ const homeStyles = `
     font-weight: 600;
   }
 
-  .sos-hero-full h1 {
+  .sos-hero-full h1,
+  .sos-hero-full .sos-hero-full__heading {
     font-size: clamp(2.1rem, 4.6vw, 3.55rem);
     line-height: 1.07;
     letter-spacing: -0.035em;
@@ -251,7 +252,8 @@ const homeStyles = `
     color: #ffffff;
   }
 
-  .sos-hero-full h1 span {
+  .sos-hero-full h1 span,
+  .sos-hero-full .sos-hero-full__heading span {
     background: linear-gradient(135deg, #6ee2be 0%, #99f3dc 100%);
     -webkit-background-clip: text;
     background-clip: text;
@@ -874,15 +876,27 @@ export default function HomePage() {
                       <span className="sos-hero-full__tag">{slide.tag}</span>
                       <span className="sos-hero-full__metric">{slide.metric}</span>
                     </div>
-                    <h1>
-                      {slide.title.includes('&') ? (
-                        <>
-                          {slide.title.split('&')[0]} &amp; <span>{slide.title.split('&')[1]}</span>
-                        </>
-                      ) : (
-                        slide.title
-                      )}
-                    </h1>
+                    {idx === 0 ? (
+                      <h1>
+                        {slide.title.includes('&') ? (
+                          <>
+                            {slide.title.split('&')[0]} &amp; <span>{slide.title.split('&')[1]}</span>
+                          </>
+                        ) : (
+                          slide.title
+                        )}
+                      </h1>
+                    ) : (
+                      <h2 className="sos-hero-full__heading">
+                        {slide.title.includes('&') ? (
+                          <>
+                            {slide.title.split('&')[0]} &amp; <span>{slide.title.split('&')[1]}</span>
+                          </>
+                        ) : (
+                          slide.title
+                        )}
+                      </h2>
+                    )}
                     <p>{slide.subtitle}</p>
                     <div className="sos-hero-full__chips">
                       <span className="sos-hero-full__chip">Medical Officers</span>
