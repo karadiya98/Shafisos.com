@@ -15,7 +15,7 @@ export const teamMembers = [
   {
     name: 'DR. ABIDALI AKBARALI REVASIYA',
     role: 'Clinical Operations & Onboarding Lead',
-    image: '/images/team-1.jpg',
+    image: '/teams/abid.jpeg',
     education: 'BHMS — Parul University, Vadodara',
     location: 'Vadnagar, Gujarat',
     phone: '+91 98765 43210',
@@ -28,7 +28,7 @@ export const teamMembers = [
   {
     name: 'DR. AEAJAJHUSSAIN ASGARALI MUKHI',
     role: 'Medical Advisory & Compliance Lead',
-    image: '/images/team-1.jpg',
+    image: '/teams/aejaj.jpeg',
     education: 'BHMS — Ananya College, Gandhinagar',
     location: 'Vadnagar, Gujarat',
     phone: '+91 98765 43210',

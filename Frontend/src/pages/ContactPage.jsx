@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import PageHero from '../components/PageHero';
 import { ADMIN_PORTAL_URL, WHATSAPP_URL } from '../data/navigation';
+
+// Apna logo path yahan set karein (e.g. '/logo.png' ya import logo from '../assets/logo.png')
+const LOGO_SRC = '/logo/shafilogo.png';
 
 const SHAFISOS_EMAIL = 'contact@shafisos.com';
 const SHAFISOS_PHONE = '+91 98765 43210';
-const HOSPITAL_PORTAL_URL = 'https://shafisos.com';
+const HOSPITAL_PORTAL_URL = 'https://hospital.shafisos.com';
 const MOBILE_APP_URL = 'https://shafisos.com/app';
 
 const SOCIAL_LINKS = [
@@ -84,8 +86,143 @@ const contactStyles = `
     margin: 0 auto;
   }
 
+  /* --- DARK HERO (MATCHING HOME, ABOUT, HIW & TEAM) --- */
+  .sos-contact-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 18% 20%, rgba(31, 111, 120, 0.34) 0%, transparent 45%),
+      radial-gradient(circle at 82% 75%, rgba(77, 179, 147, 0.16) 0%, transparent 42%),
+      #061316;
+    color: #ffffff;
+    padding: 88px 0 96px;
+    border-bottom: 1px solid rgba(77, 179, 147, 0.18);
+  }
+
+  .sos-contact-hero__watermark {
+    position: absolute;
+    right: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(340px, 40vw);
+    max-height: 78%;
+    object-fit: contain;
+    opacity: 0.18;
+    filter: drop-shadow(0 0 28px rgba(77, 179, 147, 0.25)) saturate(0.65) contrast(1.1);
+    mix-blend-mode: screen;
+    -webkit-mask-image: radial-gradient(circle at center, #000 55%, transparent 100%);
+    mask-image: radial-gradient(circle at center, #000 55%, transparent 100%);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .sos-contact-hero__inner {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+  }
+
+  .sos-contact-hero__pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .sos-contact-hero__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(77, 179, 147, 0.35);
+    background: rgba(31, 111, 120, 0.22);
+    color: #b7efe0;
+  }
+
+  .sos-contact-hero__pill-logo {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    border-radius: 4px;
+  }
+
+  .sos-contact-hero__pill--solid {
+    background: var(--grad);
+    color: #ffffff;
+    border-color: transparent;
+  }
+
+  .sos-contact-hero h1 {
+    font-size: clamp(2.15rem, 4.6vw, 3.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    margin: 0 0 18px;
+    color: #ffffff;
+  }
+
+  .sos-contact-hero h1 span {
+    color: var(--mint);
+  }
+
+  .sos-contact-hero p {
+    font-size: clamp(1rem, 1.4vw, 1.12rem);
+    line-height: 1.6;
+    color: rgba(232, 246, 244, 0.78);
+    max-width: 640px;
+    margin: 0;
+  }
+
+  .sos-contact-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .sos-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .sos-hero-btn--primary {
+    background: var(--grad);
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgba(77, 179, 147, 0.24);
+  }
+
+  .sos-hero-btn--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(77, 179, 147, 0.34);
+  }
+
+  .sos-hero-btn--ghost {
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .sos-hero-btn--ghost:hover {
+    border-color: var(--mint);
+    color: #b7efe0;
+    transform: translateY(-2px);
+  }
+
+  /* --- SECTIONS --- */
   .sos-contact__sec {
-    padding: clamp(48px, 6vw, 84px) 0;
+    padding: clamp(52px, 6vw, 88px) 0;
   }
 
   .sos-contact__sec--soft {
@@ -273,6 +410,7 @@ const contactStyles = `
     border: 1px solid var(--line);
     border-radius: 22px;
     padding: 24px;
+    box-shadow: 0 10px 26px rgba(15, 41, 48, 0.04);
   }
 
   .sos-side-card h3 {
@@ -432,6 +570,11 @@ const contactStyles = `
   }
 
   @media (max-width: 980px) {
+    .sos-contact-hero__watermark {
+      right: -36px;
+      opacity: 0.1;
+    }
+
     .sos-join-grid,
     .sos-access-grid {
       grid-template-columns: 1fr;
@@ -439,6 +582,10 @@ const contactStyles = `
   }
 
   @media (max-width: 600px) {
+    .sos-contact-hero {
+      padding: 64px 0 70px;
+    }
+
     .sos-form-grid,
     .sos-social-list {
       grid-template-columns: 1fr;
@@ -470,6 +617,10 @@ export default function ContactPage() {
   });
   const [submittedNote, setSubmittedNote] = useState('');
   const [copiedField, setCopiedField] = useState('');
+
+  const hideBrokenLogo = (e) => {
+    e.currentTarget.style.display = 'none';
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -514,13 +665,52 @@ export default function ContactPage() {
     <div className="sos-contact">
       <style>{contactStyles}</style>
 
-      <PageHero
-        badge="Join Now"
-        title="Onboard Your Hospital or Join Shafi SOS"
-        subtitle="Submit your onboarding details, access the Hospital & Admin portals, or connect with our team via email and social channels."
-      />
+      {/* Dark Hero Section with custom logo watermark */}
+      <section className="sos-contact-hero">
+        <img
+          src={LOGO_SRC}
+          alt=""
+          aria-hidden="true"
+          className="sos-contact-hero__watermark"
+          onError={hideBrokenLogo}
+        />
 
-      <section className="sos-contact__sec">
+        <div className="wrap">
+          <div className="sos-contact-hero__inner">
+            <div className="sos-contact-hero__pills">
+              <span className="sos-contact-hero__pill">
+                <img
+                  src={LOGO_SRC}
+                  alt="Shafi SOS logo"
+                  className="sos-contact-hero__pill-logo"
+                  onError={hideBrokenLogo}
+                />
+                Join Now
+              </span>
+              <span className="sos-contact-hero__pill sos-contact-hero__pill--solid">Fast Onboarding</span>
+              <span className="sos-contact-hero__pill">Verified Portals</span>
+            </div>
+
+            <h1>
+              Onboard Your Hospital or <span>Join Shafi SOS</span>
+            </h1>
+            <p>
+              Submit your onboarding details, access the Hospital &amp; Admin portals, or connect with our team via email and social channels.
+            </p>
+
+            <div className="sos-contact-hero__actions">
+              <a href="#join-form" className="sos-hero-btn sos-hero-btn--primary">
+                Start Onboarding
+              </a>
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="sos-hero-btn sos-hero-btn--ghost">
+                WhatsApp Desk
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="join-form" className="sos-contact__sec">
         <div className="wrap sos-join-grid">
           <form className="sos-form-card" onSubmit={handleSubmit}>
             <span className="sos-tag">Join Now · Quick Onboarding</span>
@@ -718,7 +908,7 @@ export default function ContactPage() {
                 rel="noreferrer"
                 className="sos-btn sos-btn--primary"
               >
-                Open shafisos.com
+                Open hospital.shafisos.com
               </a>
             </article>
 

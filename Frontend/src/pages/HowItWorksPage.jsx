@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import PageHero from '../components/PageHero';
 import { WHATSAPP_URL } from '../data/navigation';
+
+// Apna logo path yahan set karein (e.g. '/logo.png' ya import logo from '../assets/logo.png')
+const LOGO_SRC = '/logo/shafilogo.png';
 
 const howStyles = `
   .sos-hiw {
@@ -21,8 +23,143 @@ const howStyles = `
     margin: 0 auto;
   }
 
+  /* --- DARK HERO (MATCHING ABOUT & HOME SCREENSHOT) --- */
+  .sos-hiw-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 18% 20%, rgba(31, 111, 120, 0.34) 0%, transparent 45%),
+      radial-gradient(circle at 82% 75%, rgba(77, 179, 147, 0.16) 0%, transparent 42%),
+      #061316;
+    color: #ffffff;
+    padding: 88px 0 96px;
+    border-bottom: 1px solid rgba(77, 179, 147, 0.18);
+  }
+
+  .sos-hiw-hero__watermark {
+    position: absolute;
+    right: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(340px, 40vw);
+    max-height: 78%;
+    object-fit: contain;
+    opacity: 0.18;
+    filter: drop-shadow(0 0 28px rgba(77, 179, 147, 0.25)) saturate(0.65) contrast(1.1);
+    mix-blend-mode: screen;
+    -webkit-mask-image: radial-gradient(circle at center, #000 55%, transparent 100%);
+    mask-image: radial-gradient(circle at center, #000 55%, transparent 100%);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .sos-hiw-hero__inner {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+  }
+
+  .sos-hiw-hero__pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .sos-hiw-hero__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(77, 179, 147, 0.35);
+    background: rgba(31, 111, 120, 0.22);
+    color: #b7efe0;
+  }
+
+  .sos-hiw-hero__pill-logo {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    border-radius: 4px;
+  }
+
+  .sos-hiw-hero__pill--solid {
+    background: var(--grad);
+    color: #ffffff;
+    border-color: transparent;
+  }
+
+  .sos-hiw-hero h1 {
+    font-size: clamp(2.15rem, 4.6vw, 3.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    margin: 0 0 18px;
+    color: #ffffff;
+  }
+
+  .sos-hiw-hero h1 span {
+    color: var(--mint);
+  }
+
+  .sos-hiw-hero p {
+    font-size: clamp(1rem, 1.4vw, 1.12rem);
+    line-height: 1.6;
+    color: rgba(232, 246, 244, 0.78);
+    max-width: 640px;
+    margin: 0;
+  }
+
+  .sos-hiw-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .sos-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .sos-hero-btn--primary {
+    background: var(--grad);
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgba(77, 179, 147, 0.24);
+  }
+
+  .sos-hero-btn--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(77, 179, 147, 0.34);
+  }
+
+  .sos-hero-btn--ghost {
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .sos-hero-btn--ghost:hover {
+    border-color: var(--mint);
+    color: #b7efe0;
+    transform: translateY(-2px);
+  }
+
+  /* --- SECTIONS --- */
   .sos-hiw__sec {
-    padding: 76px 0;
+    padding: 80px 0;
   }
 
   .sos-hiw__sec--soft {
@@ -144,6 +281,11 @@ const howStyles = `
     box-shadow: 0 18px 38px rgba(31, 111, 120, 0.12);
   }
 
+  .sos-flow-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(77, 179, 147, 0.45);
+  }
+
   .sos-flow-row--left .sos-flow-card {
     grid-column: 1;
   }
@@ -156,7 +298,7 @@ const howStyles = `
     width: 120px;
     height: 104px;
     border-radius: 16px;
-    background: var(--soft);
+    background: linear-gradient(145deg, #f4f9f8, #e6f3ef);
     border: 1px solid var(--line);
     display: grid;
     place-items: center;
@@ -186,6 +328,7 @@ const howStyles = `
     font-weight: 700;
     color: var(--teal);
     background: var(--soft);
+    border: 1px solid var(--line);
     padding: 4px 10px;
     border-radius: 999px;
   }
@@ -202,10 +345,29 @@ const howStyles = `
     border-radius: 22px;
     padding: 28px;
     box-shadow: 0 10px 26px rgba(15, 41, 48, 0.04);
+    transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+  }
+
+  .sos-track:hover {
+    transform: translateY(-4px);
+    border-color: rgba(31, 111, 120, 0.34);
+    box-shadow: 0 18px 36px rgba(31, 111, 120, 0.12);
+  }
+
+  .sos-track__badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    color: var(--teal);
+    font-size: 0.75rem;
+    font-weight: 800;
+    margin-bottom: 12px;
   }
 
   .sos-track h3 {
-    font-size: 1.2rem;
+    font-size: 1.22rem;
     margin-bottom: 14px;
   }
 
@@ -270,6 +432,10 @@ const howStyles = `
   }
 
   @media (max-width: 900px) {
+    .sos-hiw-hero__watermark {
+      right: -36px;
+      opacity: 0.1;
+    }
     .sos-timeline__rail {
       left: 26px;
       transform: none;
@@ -296,6 +462,15 @@ const howStyles = `
     }
     .sos-dual {
       grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .sos-hiw-hero {
+      padding: 64px 0 70px;
+    }
+    .sos-hiw__sec {
+      padding: 56px 0;
     }
   }
 `;
@@ -359,6 +534,10 @@ export default function HowItWorksPage() {
   const [activeMap, setActiveMap] = useState({ 0: true });
   const [brokenImgs, setBrokenImgs] = useState({});
 
+  const hideBrokenLogo = (e) => {
+    e.currentTarget.style.display = 'none';
+  };
+
   useEffect(() => {
     const updateProgress = () => {
       const el = flowRef.current;
@@ -399,11 +578,50 @@ export default function HowItWorksPage() {
     <div className="sos-hiw">
       <style>{howStyles}</style>
 
-      <PageHero
-        badge="Operations Flow"
-        title="How Shafi SOS Operates"
-        subtitle="From hospital approval and subscription activation to instant mobile shift confirmations."
-      />
+      {/* Dark Hero Section with custom logo watermark */}
+      <section className="sos-hiw-hero">
+        <img
+          src={LOGO_SRC}
+          alt=""
+          aria-hidden="true"
+          className="sos-hiw-hero__watermark"
+          onError={hideBrokenLogo}
+        />
+
+        <div className="wrap">
+          <div className="sos-hiw-hero__inner">
+            <div className="sos-hiw-hero__pills">
+              <span className="sos-hiw-hero__pill">
+                <img
+                  src={LOGO_SRC}
+                  alt="Shafi SOS logo"
+                  className="sos-hiw-hero__pill-logo"
+                  onError={hideBrokenLogo}
+                />
+                Operations Flow
+              </span>
+              <span className="sos-hiw-hero__pill sos-hiw-hero__pill--solid">4-Step Dispatch</span>
+              <span className="sos-hiw-hero__pill">Live Roster Tracking</span>
+            </div>
+
+            <h1>
+              How Shafi SOS <span>Operates</span>
+            </h1>
+            <p>
+              From hospital approval and subscription activation to instant mobile shift confirmations—built for speed and accountability.
+            </p>
+
+            <div className="sos-hiw-hero__actions">
+              <Link to="/contact" className="sos-hero-btn sos-hero-btn--primary">
+                Onboard Your Hospital
+              </Link>
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="sos-hero-btn sos-hero-btn--ghost">
+                WhatsApp Team
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="sos-hiw__sec">
         <div className="wrap">
@@ -469,6 +687,7 @@ export default function HowItWorksPage() {
 
           <div className="sos-dual">
             <article className="sos-track">
+              <span className="sos-track__badge">Hospital Panel</span>
               <h3>For Approved Hospitals</h3>
               <ul>
                 {hospitalPoints.map((pt) => (
@@ -478,6 +697,7 @@ export default function HowItWorksPage() {
             </article>
 
             <article className="sos-track">
+              <span className="sos-track__badge">Workforce App</span>
               <h3>For MOs, Nurses, Caretakers &amp; Security</h3>
               <ul>
                 {workforcePoints.map((pt) => (

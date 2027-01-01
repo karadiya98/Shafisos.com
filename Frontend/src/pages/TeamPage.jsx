@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import PageHero from '../components/PageHero';
 import { WHATSAPP_URL } from '../data/navigation';
 import { teamMembers } from '../data/team';
+
+// Apna logo path yahan set karein (e.g. '/logo.png' ya import logo from '../assets/logo.png')
+const LOGO_SRC = '/logo/shafilogo.png';
 
 const teamStyles = `
   .sos-team {
@@ -22,8 +24,144 @@ const teamStyles = `
     margin: 0 auto;
   }
 
+  /* --- DARK HERO (MATCHING HOME, ABOUT & HOW IT WORKS) --- */
+  .sos-team-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 18% 20%, rgba(31, 111, 120, 0.34) 0%, transparent 45%),
+      radial-gradient(circle at 82% 75%, rgba(77, 179, 147, 0.16) 0%, transparent 42%),
+      #061316;
+    color: #ffffff;
+    padding: 88px 0 96px;
+    border-bottom: 1px solid rgba(77, 179, 147, 0.18);
+  }
+
+  .sos-team-hero__watermark {
+    position: absolute;
+    right: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(340px, 40vw);
+    max-height: 78%;
+    object-fit: contain;
+    opacity: 0.18;
+    filter: drop-shadow(0 0 28px rgba(77, 179, 147, 0.25)) saturate(0.65) contrast(1.1);
+    mix-blend-mode: screen;
+    -webkit-mask-image: radial-gradient(circle at center, #000 55%, transparent 100%);
+    mask-image: radial-gradient(circle at center, #000 55%, transparent 100%);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .sos-team-hero__inner {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+  }
+
+  .sos-team-hero__pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .sos-team-hero__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(77, 179, 147, 0.35);
+    background: rgba(31, 111, 120, 0.22);
+    color: #b7efe0;
+  }
+
+  .sos-team-hero__pill-logo {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    border-radius: 4px;
+  }
+
+  .sos-team-hero__pill--solid {
+    background: var(--grad);
+    color: #ffffff;
+    border-color: transparent;
+  }
+
+  .sos-team-hero h1 {
+    font-size: clamp(2.15rem, 4.6vw, 3.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    margin: 0 0 18px;
+    color: #ffffff;
+  }
+
+  .sos-team-hero h1 span {
+    color: var(--mint);
+  }
+
+  .sos-team-hero p {
+    font-size: clamp(1rem, 1.4vw, 1.12rem);
+    line-height: 1.6;
+    color: rgba(232, 246, 244, 0.78);
+    max-width: 640px;
+    margin: 0;
+  }
+
+  .sos-team-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .sos-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .sos-hero-btn--primary {
+    background: var(--grad);
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgba(77, 179, 147, 0.24);
+  }
+
+  .sos-hero-btn--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(77, 179, 147, 0.34);
+  }
+
+  .sos-hero-btn--ghost {
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .sos-hero-btn--ghost:hover {
+    border-color: var(--mint);
+    color: #b7efe0;
+    transform: translateY(-2px);
+  }
+
+  /* --- TEAM DECK SECTION --- */
   .sos-team__sec {
-    padding: clamp(48px, 6vw, 84px) 0 clamp(68px, 8vw, 108px);
+    padding: clamp(52px, 6vw, 88px) 0 clamp(68px, 8vw, 108px);
+    background: linear-gradient(180deg, #f7fbfa 0%, #ffffff 18%, #ffffff 100%);
   }
 
   .sos-deck {
@@ -53,6 +191,13 @@ const teamStyles = `
       transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 0.3s ease,
       border-color 0.3s ease;
+  }
+
+  .sos-member:hover {
+    border-color: rgba(77, 179, 147, 0.42);
+    box-shadow:
+      0 -6px 24px rgba(15, 41, 48, 0.05),
+      0 26px 56px rgba(31, 111, 120, 0.15);
   }
 
   .sos-member::before {
@@ -313,6 +458,11 @@ const teamStyles = `
   }
 
   @media (max-width: 960px) {
+    .sos-team-hero__watermark {
+      right: -36px;
+      opacity: 0.1;
+    }
+
     .sos-member,
     .sos-member--reverse {
       top: calc(74px + var(--stack-i, 0) * 10px);
@@ -334,6 +484,10 @@ const teamStyles = `
   }
 
   @media (max-width: 580px) {
+    .sos-team-hero {
+      padding: 64px 0 70px;
+    }
+
     .sos-team .wrap {
       width: 94%;
     }
@@ -362,6 +516,10 @@ export default function TeamPage() {
   const [brokenImages, setBrokenImages] = useState({});
   const [copiedKey, setCopiedKey] = useState('');
 
+  const hideBrokenLogo = (e) => {
+    e.currentTarget.style.display = 'none';
+  };
+
   const handleCopyPhone = async (key, phone) => {
     try {
       await navigator.clipboard.writeText(phone);
@@ -376,11 +534,55 @@ export default function TeamPage() {
     <div className="sos-team">
       <style>{teamStyles}</style>
 
-      <PageHero
-        badge="Founding Team"
-        title="4 Builders Behind Shafi SOS"
-        subtitle="Scroll to stack each co-founder's profile like a book—alternating left and right layouts with role, education, origin, and direct contact."
-      />
+      {/* Dark Hero Section with custom logo watermark */}
+      <section className="sos-team-hero">
+        <img
+          src={LOGO_SRC}
+          alt=""
+          aria-hidden="true"
+          className="sos-team-hero__watermark"
+          onError={hideBrokenLogo}
+        />
+
+        <div className="wrap">
+          <div className="sos-team-hero__inner">
+            <div className="sos-team-hero__pills">
+              <span className="sos-team-hero__pill">
+                <img
+                  src={LOGO_SRC}
+                  alt="Shafi SOS logo"
+                  className="sos-team-hero__pill-logo"
+                  onError={hideBrokenLogo}
+                />
+                Founding Team
+              </span>
+              <span className="sos-team-hero__pill sos-team-hero__pill--solid">4 Co-Founders</span>
+              <span className="sos-team-hero__pill">Since 2026</span>
+            </div>
+
+            <h1>
+              4 Builders Behind <span>Shafi SOS</span>
+            </h1>
+            <p>
+              Scroll to stack each co-founder's profile like a book—alternating left and right layouts with role, education, origin, and direct contact.
+            </p>
+
+            <div className="sos-team-hero__actions">
+              <Link to="/contact" className="sos-hero-btn sos-hero-btn--primary">
+                Contact &amp; Onboarding
+              </Link>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="sos-hero-btn sos-hero-btn--ghost"
+              >
+                WhatsApp Founders
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="sos-team__sec">
         <div className="wrap">
