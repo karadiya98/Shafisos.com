@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero';
-import { ADMIN_PORTAL_URL, WHATSAPP_URL } from '../data/navigation';
+import { ADMIN_PORTAL_URL, HOSPITAL_PORTAL_URL, WHATSAPP_URL } from '../data/navigation';
 
 const SHAFISOS_EMAIL = 'contact@shafisos.com';
 const SHAFISOS_PHONE = '+91 98765 43210';
-const HOSPITAL_PORTAL_URL = 'https://shafisos.com';
 const MOBILE_APP_URL = 'https://shafisos.com/app';
 
 const SOCIAL_LINKS = [
@@ -715,10 +714,10 @@ export default function ContactPage() {
               <a
                 href={HOSPITAL_PORTAL_URL}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener"
                 className="sos-btn sos-btn--primary"
               >
-                Open shafisos.com
+                Open hospital.shafisos.com
               </a>
             </article>
 
